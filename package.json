@@ -1,0 +1,53 @@
+{
+  "name": "dsh-context-ledger",
+  "version": "0.3.4",
+  "description": "上下文账单：每条回复下面一行小字，让你看见这一步送了多少 token、多少是缓存重发、这一场累计多少、真正干活占几成、折合多少钱。按官方峰时/谷时两档自动计价，不用手填。只读 token 计数，不读正文、不联网。",
+  "type": "module",
+  "main": "index.js",
+  "icon": "assets/icon.png",
+  "license": "MIT",
+  "author": "RainSnowYY",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "token",
+    "usage",
+    "cost",
+    "context"
+  ],
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "assets/icon.png",
+    "test"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.2-rc.1": "compatible"
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/core.test.mjs && node test/smoke.mjs && node test/client.smoke.mjs"
+  }
+}

@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+
+# 打包归档（不入库）
+*.tgz
+*.zip
+
+# 密钥与本地配置
+.env
+.env.*
+config.json
+
+# 日志与系统杂项
+*.log
+*.tmp
+*.dst-tmp-*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 测试生成的媒体/索引缓存
+*.part
+.dst-cache/
